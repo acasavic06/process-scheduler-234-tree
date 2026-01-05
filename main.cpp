@@ -250,8 +250,6 @@ public:
         }
     }
 
-
-
     int keyCount();
     bool isFull();
     bool isOneKey();
@@ -261,9 +259,6 @@ public:
     bool equal(Info* a, Info* b);
     void addInfo(Info* el);
     void deleteLeaf();
-
-    /*Node* addIntoFullNode(Info* el,int slucaj=0);
-    */
     Node* addIntoFullNode(Info* el);
     void setPointers(int const index,Node* a,Node* b) {
         for (int i=3;i>index;i--) {
@@ -345,12 +340,6 @@ bool Node::isLeaf() {
     }
     return true;
 }
-
-/*bool Node::less(Info* a, Info* b) {
-    if (a->getCurrentWaitingTime() != b->getCurrentWaitingTime())
-        return a->getCurrentWaitingTime() < b->getCurrentWaitingTime();
-    return a->getName() < b->getName(); // abecedno
-}*/
 
 bool Node::less(Info* a, Info* b) {
     if (!a || !b) return false;
@@ -807,19 +796,16 @@ void Tree::printRB(Node* node, int indent) {
     int k = node->keyCount();
 
     if (k == 1) {
-        // LEVO
         printRB(node->getPointer(0), indent + 4);
 
         cout << string(indent, ' ');
-        node->getInfo(1)->printInfo(1); // BLACK
+        node->getInfo(1)->printInfo(1);
         cout << endl;
 
-        // DESNO
         printRB(node->getPointer(1), indent + 4);
     }
 
     else if (k == 2) {
-        // RB: B black, A red (levo)
         if (node->getInfo(0)) {
             printRB(node->getPointer(0), indent + 4);
 
@@ -852,30 +838,25 @@ void Tree::printRB(Node* node, int indent) {
     }
 
     else if (k == 3) {
-        // RB: B black, A i C red
 
-        // p0
         printRB(node->getPointer(0), indent + 6);
 
         cout << string(indent + 4, ' ');
-        node->getInfo(0)->printInfo(0); // RED
+        node->getInfo(0)->printInfo(0);
         cout << endl;
 
-        // p1
         printRB(node->getPointer(1), indent + 6);
 
         cout << string(indent, ' ');
-        node->getInfo(1)->printInfo(1); // BLACK
+        node->getInfo(1)->printInfo(1);
         cout << endl;
 
-        // p2
         printRB(node->getPointer(2), indent + 6);
 
         cout << string(indent + 4, ' ');
-        node->getInfo(2)->printInfo(0); // RED
+        node->getInfo(2)->printInfo(0);
         cout << endl;
 
-        // p3
         printRB(node->getPointer(3), indent + 6);
     }
 }
