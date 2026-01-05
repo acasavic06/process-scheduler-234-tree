@@ -1,0 +1,11 @@
+# CLion
+.idea/
+cmake-build-*/
+
+# Build
+*.o
+*.exe
+*.out
+
+# OS
+.DS_Store
