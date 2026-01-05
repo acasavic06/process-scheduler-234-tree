@@ -235,29 +235,6 @@ public:
         return nullptr;
     }
 
-    /*Node* findRealBrother() {
-        if (getPret()==nullptr) return nullptr;
-        Node* prethodnik=getPret();
-        int i=prethodnik->findIndex(this);
-        int k=prethodnik->keyCount();
-        if (k==1) {
-            if (i==0)return prethodnik->getPointer(1);
-            return prethodnik->getPointer(0);
-        }
-        if (k==2) {
-            if (i == 0) return prethodnik->getPointer(1);
-            if (i == 1) return prethodnik->getPointer(0);
-            if (i == 2) return prethodnik->getPointer(1);
-        }
-        if (k==3) {
-            if (i==0) return prethodnik->getPointer(1);
-            if (i==1) return prethodnik->getPointer(0);
-            if (i==2) return prethodnik->getPointer(3);
-            if (i==3) return prethodnik->getPointer(2);
-        }
-        return nullptr;
-    }*/
-
     void deleteNode(int index) {
         if (index == 0 || index == 2) {
             setInfo(index,nullptr);
@@ -987,40 +964,6 @@ void Tree::azuriraj(int time) {
     }
 }
 
-
-
-/*queue<Node*> q;
-if (getRoot()->getInfo(1)) {
-    q.push(getRoot());
-}
-vector <Info*> niz;
-
-int razlika=t;
-if (minInfo->getExecutionTime() + t>=minInfo->getTimeToComplete()) {
-    razlika-= minInfo->getTimeToComplete()-minInfo->getExecutionTime();
-    deleteInfo(minInfo);
-}else {
-    deleteInfo(minInfo);
-    minInfo->setExecutionTime(minInfo->getExecutionTime() + t);
-    niz.push_back(minInfo);
-}
-
-while (!q.empty()) {
-    Node* a = q.front();
-    q.pop();
-    a->dodaj(q,niz,razlika);
-}
-
-for (Info* info : niz) {
-    if (!minInfo->compare(info))deleteInfo(info);
-}
-
-for (Info* info : niz) {
-    int newTime=(info->getCurrentWaitingTime()+razlika)%(info->getMaximumWaitingTime());
-    info->setCurrentWaitingTime(newTime);
-    addNode(info);
-}*/
-
 void Tree::celaSimulacija(int t) {
     if (t<1) {
         cout << "Losa vrednost inkrementa " << t <<endl;
@@ -1039,113 +982,11 @@ void Tree::celaSimulacija(int t) {
 }
 
 
-/*
-void Tree::printRBTree() {
-    if (root==nullptr) {
-        cout << "Stablo je prazno" << endl;
-        return;
-    }
-    queue<Node*> q;
-    q.push(root);
-    stack<Info*> st;
-    while (!q.empty()) {
-        int size=q.size();
-        while (size--) {
-            Node* node=q.front();
-            q.pop();
-            while (!st.empty()) {
-                Info* info=st.top();
-                st.pop();
-                info->printInfo(0);
-            }
-            if (node->isOneKey()) {
-                node->getInfo(1)->printInfo(1);
-                q.push(node->getPointer(0));
-                q.push(node->getPointer(1));
-            }
-            else if (node->isFull()) {
-                node->getInfo(1)->printInfo(1);
-                st.push(node->getInfo(0));
-                st.push(node->getInfo(2));
-                q.push(node->getPointer(0));
-                q.push(node->getPointer(1));
-                q.push(node->getPointer(2));
-                q.push(node->getPointer(3));
-            }else {
-                node->getInfo(1)->printInfo(1);
-                if (node->getInfo(0)) {
-                    st.push(node->getInfo(0));
-                }else {
-                    st.push(node->getInfo(2));
-                }
-                q.push(node->getPointer(0));
-                q.push(node->getPointer(1));
-                q.push(node->getPointer(2));
-            }
-        }
-        cout<<endl;
-    }
-}
-*/
-/*while (!q.empty()) {
-        int size=q.size();
-        while (size--) {
-            Node* node=q.front();
-            q.pop();
-            while (!st.empty()) {
-                Info* info=st.top();
-                st.pop();
-                info->printInfo(0);
-            }
-            if (node->isOneKey()) {
-                node->getInfo(1)->printInfo(1);
-                q.push(node->getPointer(0));
-                q.push(node->getPointer(1));
-            }
-            else if (node->isFull()) {
-                node->getInfo(1)->printInfo(1);
-                st.push(node->getInfo(0));
-                st.push(node->getInfo(2));
-                q.push(node->getPointer(0));
-                q.push(node->getPointer(1));
-                q.push(node->getPointer(2));
-                q.push(node->getPointer(3));
-            }else {
-                node->getInfo(1)->printInfo(1);
-                if (node->getInfo(0)) {
-                    st.push(node->getInfo(0));
-                }else {
-                    st.push(node->getInfo(2));
-                }
-                q.push(node->getPointer(0));
-                q.push(node->getPointer(1));
-                q.push(node->getPointer(2));
-            }
-        }
-        cout<<endl;
-    }*/
-
 int main() {
 
     int x,n;
     Tree* t=new Tree();
     bool radi = true;
-
-    /*t->addNode(new Info("A",10,11));
-    t->addNode(new Info("B",10,11));
-    t->addNode(new Info("D",10,11));
-    t->addNode(new Info("E",10,11));
-    t->addNode(new Info("C",10,11));
-    t->addNode(new Info("F",10,11));
-    t->addNode(new Info("G",10,11));
-    t->addNode(new Info("I",10,11));
-    t->deleteInfo(new Info("G",10,11));
-    t->print234Tree();
-    t->printRBTree();
-    t->deleteInfo(new Info("A",10,11));
-
-    t->print234Tree();
-    t->printRBTree();*/
 
     cout << "Na koji nacin zelite da unesete elemente "<< endl;
     cout << "1) Sami preko tastature "<< endl;
